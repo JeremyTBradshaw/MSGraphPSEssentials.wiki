@@ -55,7 +55,7 @@ ConvertFrom-JWTAccessToken $TokenObject.access_token | Select-Object -ExpandProp
 ConvertFrom-JWTAccessToken $TokenObject.access_token | Select-Object -ExpandProperty Payload
 ```
 
-# Step 5 - Use the new access token with Microsoft Graph
+## Step 5 - Use the new access token with Microsoft Graph
 
 Now let's test out our new access token by listing Azure AD Sign-Ins using `New-MSGraphRequest`.  We can consult the Microsoft Graph reference page for the [list signIns method](https://docs.microsoft.com/en-us/graph/api/signin-list?view=graph-rest-1.0&tabs=http).  I'll leave the reading to you and demonstrate a quick and dirty example below, listing all signIns from the last 24 hours:
 
