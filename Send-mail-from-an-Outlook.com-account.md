@@ -63,7 +63,7 @@ $requestBody = @{
             @{
                 '@odata.type' = '#microsoft.graph.fileAttachment'
                 name          = 'Screenshot.png'
-                contentBytes  = "$([Convert]::ToBase64String([System.IO.File]::ReadAllBytes('C:\users\Jeremy\Desktop\Screenshot.png')))"
+                contentBytes  = "$([Convert]::ToBase64String([System.IO.File]::ReadAllBytes(""$HOME\Desktop\Screenshot.png"")))"
             }
         )
     }
@@ -71,7 +71,7 @@ $requestBody = @{
 ```
 Pretty simple stuff.  Just a hashtable with some properties within, and for any properties which have nested properties, we supply those as nested hashtables.  We'll convert this multi-level hashtable to JSON in the next step.
 
-💡 **Bonus Tip**: I included two recipients to show to do that, as well as added an attachment.
+💡 **Bonus Tip**: I included two recipients to show to do that, and also added an attachment.
 
 ## Step 4 - Send the email message (using `New-MSGraphRequest`)
 
@@ -83,7 +83,7 @@ With the Message object ready to go, we can now change our focus to the **HTTP r
 > POST /users/{id | userPrincipalName}/sendMail
 > ```
 
-This tells us we need to use the **POST** HTTP method and give us two options for where we'll send our request.  In our case, using Outlook.com, the only option that makes sense is this one: `/me/sendMail`.  If we were using an app-only token with application permissions granted in an Azure AD tenant, we could specify the Azure AD ObjectId of any user with an EXO mailbox and send the message as them (e.g. `/users/c34aabd6-9d4d-4fe7-a082-1720f7cc2cc5/sendMail`).
+This tells us we need to use the **POST** HTTP method and gives us two options for where we can send our request.  In our case, using Outlook.com, the only option that makes sense is this one: `/me/sendMail`.  If we were using an app-only token with the necessary application permissions granted in an Azure AD tenant, we could specify the Azure AD ObjectId of any user with an EXO mailbox and send the message as them (e.g. `/users/c34aabd6-9d4d-4fe7-a082-1720f7cc2cc5/sendMail`).
 
 So here we go, we'll now send our request using `New-MSGraphRequest` with all of the details we've covered/prepared above:
 
