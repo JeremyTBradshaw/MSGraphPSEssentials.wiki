@@ -71,7 +71,7 @@ $requestBody = @{
 ```
 Pretty simple stuff.  Just a hashtable with some properties within, and for any properties which have nested properties, we supply those as nested hashtables.  We'll convert this multi-level hashtable to JSON in the next step.
 
-💡 **Bonus Tip**: I included two recipients to show to do that, and also added an attachment.
+💡 **Bonus Tip**: I included two recipients to show how to do that, and also added an attachment.
 
 ## Step 4 - Send the email message (using `New-MSGraphRequest`)
 
