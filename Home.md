@@ -1,1 +1,1 @@
-Welcome to the MSGraphPSEssentials wiki!
+Welcome to the MSGraphPSEssentials wiki.  Please use the **Samples** sidebar to navigate the available pages.
