@@ -1,0 +1,1 @@
+For this sample, we'll need to create a new Azure AD application, create and upload a self-signed certificate, and assign permissions.  These tasks can all be done using either PowerShell (AzureAD module) or the Azure AD Portal.  We'll use the latter option.
