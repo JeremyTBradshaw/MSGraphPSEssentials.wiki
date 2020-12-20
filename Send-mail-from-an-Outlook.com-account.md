@@ -25,7 +25,7 @@ To sign in, use a web browser to open the page https://microsoft.com/devicelogin
 
 ## Step 3 - Prepare the email message
 
-At this point, we can start to focus on the Microsoft reference page for the sendMail method: https://docs.microsoft.com/en-us/graph/api/user-sendmail?view=graph-rest-1.0&tabs=http.  We'll focus on the **request body** section of said page for now.  The **request *headers*** will be handled automatically by `New-MSGraphRequest` in the next step):
+At this point, we can look to the Microsoft Graph reference page for the sendMail method: https://docs.microsoft.com/en-us/graph/api/user-sendmail?view=graph-rest-1.0&tabs=http.  We'll focus on the **request body** section of said page for now.  The **request *headers*** will be handled automatically by `New-MSGraphRequest` in the next step):
 
 > ## Request body
 > In the request body, provide a JSON object with the following parameters.
@@ -35,7 +35,7 @@ At this point, we can start to focus on the Microsoft reference page for the sen
 > |message|[Message](https://docs.microsoft.com/en-us/graph/api/resources/message?view=graph-rest-1.0)|The message to send. Required.|
 > |saveToSentItems|Boolean|Indicates whether to save the message in Sent Items. Specify it only if the parameter is false; default is true.  Optional. |
 
-So, we'll need to prepare a JSON object containing a **Message** object, which just so happens to be another JSON object, which we'll nest into our request body.  To see all available properties that can be specified on a message object, check the [JSON representation](https://docs.microsoft.com/en-us/graph/api/resources/message?view=graph-rest-1.0#json-representation) section of the messages page.
+So, we'll need to prepare a JSON object containing a **Message** object, which just so happens to be another JSON object, which we'll nest into our request body.  To see all available properties that can be specified on a Message object, check the [JSON representation](https://docs.microsoft.com/en-us/graph/api/resources/message?view=graph-rest-1.0#json-representation) section of the Message page.
 
 For our example, we'll keep it simple:
 
