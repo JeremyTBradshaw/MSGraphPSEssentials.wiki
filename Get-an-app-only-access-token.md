@@ -1,4 +1,4 @@
-For this sample, we'll need to create a new Azure AD application, create and upload a self-signed certificate, and assign permissions.  These tasks can all be done using either PowerShell (AzureAD module) or the Azure AD Portal.  We'll use the latter option.
+For this sample, we'll need to create a new Azure AD application, create and upload a self-signed certificate, and assign API permissions.  These tasks can all be done using either PowerShell (AzureAD module) or the Azure AD Portal.  We'll use the latter option.
 
 ## Step 1 - Create a new App Registration
 
@@ -35,7 +35,7 @@ At this point, the newly generated certificate resides in Azure AD (only the pub
 
 ## Step 4 - Obtain an app-only access token
 
-We're now ready to request an access token for our new app (the only *real* 'app' in this case, is just our PowerShell console in reality).  We'll first load up some a couple of variable to store our app's, and our tenant's ID's:
+We're now ready to request an access token for our new app (the only *real* 'app' in this case, is just our PowerShell console in reality).  We'll first load up a couple of variable to store our app and tenant ID's:
 
 ```powershell
 $AppId = '<the Application (client) ID from Step 1>'
@@ -48,7 +48,7 @@ Then we'll request our access token:
 $TokenObject = New-MSGraphAccessToken -TenantId $TenantId -ApplicationId $AppId -Certificate $Cert
 ```
 
-And there you have it, we now have an access token stored in our `$TokenObject` variable.  Feel free to take a look at it, directly (i.e. `$TokenObject [enter]`) or using `ConvertFrom-JWTAccessToken`:
+We now have an access token stored in our `$TokenObject` variable.  Feel free to take a look at it, directly (i.e. `$TokenObject [enter]`) or using `ConvertFrom-JWTAccessToken`:
 
 ```powershell
 ConvertFrom-JWTAccessToken $TokenObject.access_token | Select-Object -ExpandProperty Headers
@@ -57,7 +57,7 @@ ConvertFrom-JWTAccessToken $TokenObject.access_token | Select-Object -ExpandProp
 
 ## Step 5 - Use the new access token with Microsoft Graph
 
-Now let's test out our new access token by listing Azure AD Sign-Ins using `New-MSGraphRequest`.  We can consult the Microsoft Graph reference page for the [list signIns method](https://docs.microsoft.com/en-us/graph/api/signin-list?view=graph-rest-1.0&tabs=http).  I'll leave the reading to you and demonstrate a quick and dirty example below, listing all signIns from the last 24 hours:
+Now let's test out our new access token by listing Azure AD Sign-Ins using `New-MSGraphRequest`.  We can consult the Microsoft Graph reference page for the [list signIns method](https://docs.microsoft.com/en-us/graph/api/signin-list?view=graph-rest-1.0&tabs=http).  I'll leave the reading to you and demonstrate a quick example below, listing all signIns from the last 24 hours:
 
 ```powershell
 $24HoursAgo = (Get-Date).ToUniversalTime().AddDays(-1).ToString('yyyy-MM-ddTHH:mm:ssZ')
