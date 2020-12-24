@@ -88,4 +88,4 @@ Invoke-RestMethod : {"error":"invalid_scope","error_description":"AADSTS70011: T
 
 Since we know the Sites.Manage.All scope is accurate (just check here: https://docs.microsoft.com/en-us/graph/api/list-create?view=graph-rest-1.0&tabs=http), we can assume that this error means that the Common endpoint doesn't support this scope, and so we just retry the command using the `-Endpoint Organizations` or `-TenantId <tenant domain/ID>` options instead.
 
-I hope you found sample helpful, it was a lot of text, and no pictures.  Sorry about that, and feel free to ask questions in the Discussions area.
+I hope you found this sample helpful, it was a lot of text, and no pictures.  Sorry about that, and feel free to ask questions in the Discussions area.
