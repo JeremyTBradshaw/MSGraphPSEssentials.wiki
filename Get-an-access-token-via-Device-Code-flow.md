@@ -33,7 +33,7 @@ Once the app has been registered/saved, we have two more steps to complete.  Aft
 At this point we are ready to test out the Device Code flow.  I'll use some Outlook and OneDrive API permissions to demonstrate.  First, I'll show how we might do this if we are targeting Personal accounts exclusively:
 
 ```powershell
-$DevToken = New-MSGraphAccessToken -ApplicationId \<new app's ID> -Scopes Mail.ReadWrite, Files.ReadWrite, offline_access -Endpoint Consumers
+$DevToken = New-MSGraphAccessToken -ApplicationId <new app's ID> -Scopes Mail.ReadWrite, Files.ReadWrite, offline_access -Endpoint Consumers
 ```
 
 Follow the instructions, which should look similar to this:
@@ -51,7 +51,7 @@ Now I'll demonstrate another use case, let's say we need to create one or more S
 Example 1:
 
 ```powershell
-$DevToken = New-MSGraphAccessToken -ApplicationId \<new app's ID> -Scopes Sites.Manage.All -Endpoint Organizations
+$DevToken = New-MSGraphAccessToken -ApplicationId <new app's ID> -Scopes Sites.Manage.All -Endpoint Organizations
 ```
 
 We'll now see the Work/School accounts device code link:
@@ -65,9 +65,9 @@ To sign in, use a web browser to open the page https://microsoft.com/devicelogin
 Example 2:
 
 ```powershell
-$DevToken = New-MSGraphAccessToken -ApplicationId \<new app's ID> -Scopes Sites.Manage.All -TenantId Customer123Tenant.onmicrosoft.com
+$DevToken = New-MSGraphAccessToken -ApplicationId <new app's ID> -Scopes Sites.Manage.All -TenantId Customer123Tenant.onmicrosoft.com
 # or
-$DevToken = New-MSGraphAccessToken -ApplicationId \<new app's ID> -Scopes Sites.Manage.All -TenantId 2e979fd3-4791-475a-96f1-431bf853dca6
+$DevToken = New-MSGraphAccessToken -ApplicationId <new app's ID> -Scopes Sites.Manage.All -TenantId 2e979fd3-4791-475a-96f1-431bf853dca6
 ```
 
 Same thing this time, we'll see the Work/School accounts device code link:
@@ -81,7 +81,7 @@ To sign in, use a web browser to open the page https://microsoft.com/devicelogin
 By default, the `-Endpoint` parameter is set to use the **Common** endpoint.  This endpoint works great for many scopes (i.e. API permissions), and will automatically connect our request to the necessary tenant.  Sometimes however, it is necessary to explicitly target the Consumers endpoint, or the Organizations endpoint (or instead the specific tenant's ID).  Not to fear, as if you happen to target the wrong endpoint, you'll get an error like this:
 
 ```powershell
-$DevToken = New-MSGraphAccessToken -ApplicationId 72921884-751e-4bb6-b700-6e9fc353f004 -Scopes Sites.Manage.All
+$DevToken = New-MSGraphAccessToken -ApplicationId <new app's ID> -Scopes Sites.Manage.All
 
 Invoke-RestMethod : {"error":"invalid_scope","error_description":"AADSTS70011: The provided value for the input parameter 'scope' is not valid. The scope 'Sites.Manage.All' is not valid...
 ```
