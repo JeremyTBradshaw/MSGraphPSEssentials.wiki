@@ -5,7 +5,7 @@ If you review the MSGraphPSEssentials [README](https://github.com/JeremyTBradsha
 Let's use an example from the [Get an access token via Device Code flow](https://github.com/JeremyTBradshaw/MSGraphPSEssentials/wiki/Get-an-access-token-via-Device-Code-flow) page:
 
 ```powershell
-$DevToken = New-MSGraphAccessToken -ApplicationId \<AAD app's ID> -Scopes Sites.Manage.All, offline_access -Endpoint Organizations
+$DevToken = New-MSGraphAccessToken -ApplicationId <AAD app's ID> -Scopes Sites.Manage.All, offline_access -Endpoint Organizations
 ```
 
 If we take a look at `$DevToken`, it's going look like this:
@@ -28,7 +28,7 @@ I'll pause here to state - you need to know how long your refresh tokens survive
 To refresh the access token **__and__** the refresh token, we simply issue this bad boy:
 
 ```powershell
-$NewDevToken = New-MSGraphAccessToken -ApplicationId \<AAD app's ID> -RefreshToken $DevToken
+$NewDevToken = New-MSGraphAccessToken -ApplicationId <AAD app's ID> -RefreshToken $DevToken
 ```
 
 And that's it.  If we now look at `$NewDevToken`, we'll see a shiny brand new access token **__and__** refresh token:
@@ -46,4 +46,4 @@ refresh_token  : 0.ASwAHZjO8NQxGk...< lots of characters > ...XPNNUQ
 
 At this point, and until the new refresh token expires, we can use the `$NewDevToken` with `New-MSGraphRequest -AccessToken $NewDevToken` for whatever we need.
 
-⚠ **Warning**: You want to destroy the previous refresh token ASAP after you have the new one.  Also, if the refresh token will be saved somewhere outside of PowerShell, for example, for use in unattended scripts, make sure to store it securely.  The refresh token is just as sensitive as a password for an account with the same level of access as was requested/granted when obtaining the original access token.
+⚠ **Warning**: You want to destroy the previous refresh token ASAP after you have the new one.  Also, if the refresh token will be saved somewhere outside of PowerShell, for example, for use in unattended scripts, make sure to store it securely.  The refresh token is just as sensitive as a password for an account with the same level of access that was requested/granted when obtaining the original access token.  Check out this other sample for one way to securely store the refresh token: [Store tokens as PSCredential's in secure XML](https://github.com/JeremyTBradshaw/MSGraphPSEssentials/wiki/Store-tokens-as-PSCredential's-in-secure-XML).
