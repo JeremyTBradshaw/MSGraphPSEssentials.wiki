@@ -35,7 +35,7 @@ At this point, the newly generated certificate resides in Azure AD (only the pub
 
 ## Step 4 - Obtain an app-only access token
 
-We're now ready to request an access token for our new app (the only *real* 'app' in this case, is just our PowerShell console in reality).  We'll first load up a couple of variable to store our app and tenant ID's:
+We're now ready to request an access token for our new app (the only *real* 'app' in this case, is just our PowerShell console in reality).  We'll first load up a couple of variables to store our app and tenant ID's:
 
 ```powershell
 $AppId = '<the Application (client) ID from Step 1>'
