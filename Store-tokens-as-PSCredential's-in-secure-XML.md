@@ -1,6 +1,6 @@
 You may be aware of the commonly accepted secure solution of storing account credentials in Windows using `Get-Credential | Export-Clixml`. Get-Credential builds a `[System.Management.Automation.PSCredential]` object which is made up of a plain text (`[string]`) `UserName` property, and a secure string (`[securestring]`) `Password` property.  Since PowerShell 3.0, the `Export-Clixml` cmdlet has been made to be aware of PSCredential objects and will use the Windows Data Protection API to encrypt the secure string password property within the XML file which is written to disk.
 
-I'd like to share a way I've found to accomplish the same thing, but for storing Azure AD access tokens (and refresh tokens).  Specifically, I'm talking about taking the objects that are spit out from the **MSGraphPSEssentials** function `New-MSGraphAccessToken`.  If you haven't seen what these look like, they look like this:
+I'd like to share a method I've come up with for securely storing Azure AD access tokens (and refresh tokens) the exact same way.  More specifically, I'm talking about the token objects that are spit out from the **MSGraphPSEssentials** function `New-MSGraphAccessToken`.  If you haven't seen what these look like, they look like this:
 
 ```powershell
 $TokenObject = New-MSGraphAccessToken -ApplicationId 18cb2c2f-d2a0-496e-a7a5-e7206b9d3798 -Scopes Mail.ReadWrite.Shared, Mail.Send.Shared, offline_access -Endpoint Organizations
